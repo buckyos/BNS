@@ -1214,17 +1214,18 @@ mod tests {
         let zone_file = temp.path().join("alice.zone.bns.json");
         let boot_file = temp.path().join("alice.boot.bns.json");
         let device_file = temp.path().join("alice.device_mini_doc.bns.json");
-        std::fs::write(
-            &zone_file,
-            serde_json::to_vec(&json!({
-                "id": "did:bns:alice",
-                "gateway_device_name": "ood1",
-                "iat": 1751500000,
-                "marker": "zone-from-on-init"
-            }))
-            .unwrap(),
-        )
-        .unwrap();
+        // The resolver validates the built-in zone slot as a full DID document.
+        let did = DID::new("bns", "alice");
+        let (_, public) = name_lib::generate_ed25519_key_pair();
+        let mut expected_zone = serde_json::to_value(name_lib::ZoneDocument::new(
+            did.clone(), did.clone(), serde_json::from_value(public).unwrap(),
+        )).unwrap();
+        expected_zone["iat"] = json!(1751500000);
+        expected_zone["exp"] = json!(4102444800_u64);
+        expected_zone["oods"] = json!(["ood1"]);
+        expected_zone["gateway_device_name"] = json!("ood1");
+        expected_zone["marker"] = json!("zone-from-on-init");
+        std::fs::write(&zone_file, serde_json::to_vec(&expected_zone).unwrap()).unwrap();
         std::fs::write(
             &boot_file,
             serde_json::to_vec(&json!({
@@ -1298,26 +1299,9 @@ on_init_txs:
         let server_task = tokio::spawn(async move { serve(serve_flags).await });
         wait_for_tcp(&listen).await;
 
-        let provider = BnsProvider::new_with_config(json!({
-            "web3_bridge": {
-                "bns": server_url
-            },
-            "trust_did": [],
-            "force_https": false
-        }))
-        .unwrap();
-        let did = DID::new("bns", "alice");
-
+        let provider = BnsProvider::with_resolver_host(&server_url);
         let zone = resolve_json_doc(&provider, &did, "zone").await;
-        assert_eq!(
-            zone,
-            json!({
-                "id": "did:bns:alice",
-                "gateway_device_name": "ood1",
-                "iat": 1751500000,
-                "marker": "zone-from-on-init"
-            })
-        );
+        assert_eq!(zone, expected_zone);
 
         let boot = resolve_json_doc(&provider, &did, "boot").await;
         assert_eq!(boot["marker"], "boot-from-on-init");

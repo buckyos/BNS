@@ -9,6 +9,7 @@ apps:
   bns:
     name: bns
     rootfs: dist/
+    default_target_rootfs: ${APPDATA}/bns/
     modules:
       bns_dv: bns_dv
     data_paths: []
