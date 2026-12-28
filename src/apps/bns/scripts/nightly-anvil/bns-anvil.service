@@ -1,0 +1,31 @@
+[Unit]
+Description=BNS internal testnet (persistent Anvil)
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=bns-anvil
+Group=bns-anvil
+StateDirectory=bns-anvil
+StateDirectoryMode=0750
+WorkingDirectory=/var/lib/bns-anvil
+ExecStart=/usr/bin/python3 -u /opt/bns-anvil/run.py --binary /opt/bns-anvil/bin/anvil --state /var/lib/bns-anvil/state.json --rpc http://127.0.0.1:8545 --interval 30 -- --host 0.0.0.0 --port 8545 --chain-id 31338 --hardfork prague --gas-limit 30000000 --accounts 0 --quiet
+KillSignal=SIGINT
+KillMode=mixed
+TimeoutStopSec=120
+Restart=on-failure
+RestartSec=10
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+IPAddressDeny=any
+IPAddressAllow=localhost
+IPAddressAllow=192.168.100.0/24
+
+[Install]
+WantedBy=multi-user.target

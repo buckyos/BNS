@@ -1,0 +1,14 @@
+/src/target/
+/src/dist/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+.env
+.env.*
+!src/apps/bns-webui/.env.live
+*.pem
+*.key
+*.sqlite*
+*.log

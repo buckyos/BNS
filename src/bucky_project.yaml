@@ -1,0 +1,17 @@
+name: bns
+version: 0.7.1
+base_dir: .
+modules:
+  bns_dv:
+    type: rust
+    name: bns-server
+apps:
+  bns:
+    name: bns
+    rootfs: dist/
+    modules:
+      bns_dv: bns_dv
+    data_paths: []
+    clean_paths: []
+rust_env:
+  OPENSSL_STATIC: "1"

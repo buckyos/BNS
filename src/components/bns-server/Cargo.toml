@@ -1,0 +1,31 @@
+[package]
+license.workspace = true
+name = "bns-server"
+version.workspace = true
+edition = "2021"
+authors = ["BuckyOS DAO", "@waterflier", "@lurenpluto", "@wugren"]
+
+[dependencies]
+async-trait.workspace = true
+bns-client = { path = "../bns-client" }
+bns-evm = { path = "../bns-evm" }
+bns-indexer = { path = "../bns-indexer" }
+bytes.workspace = true
+buckyos-http-server.workspace = true
+http.workspace = true
+http-body-util.workspace = true
+kRPC.workspace = true
+log.workspace = true
+name-client.workspace = true
+name-lib.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml_ng.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+# Cross-compiled Linux builds cannot link to the host's glibc OpenSSL.
+[target.'cfg(target_env = "musl")'.dependencies]
+openssl = { version = "0.10", features = ["vendored"] }

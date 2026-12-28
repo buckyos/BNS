@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = [
+    "components/bns-evm",
+    "components/bns-client",
+    "components/bns-indexer",
+    "components/bns-server",
+]
+
+[workspace.package]
+license = "Apache-2.0"
+version = "0.7.1"
+
+[workspace.dependencies]
+tokio = { version = "1.49.0", features = ["full"] }
+log = "0.4.29"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+serde_yaml_ng = "0.10.0"
+async-trait = "0.1.89"
+thiserror = "2.0.18"
+hex = "0.4.3"
+http = "1.4.0"
+http-body-util = "0.1.3"
+reqwest = { version = "0.12.28", features = ["json","rustls-tls-native-roots"] }
+sha2 = "0.10.9"
+bytes = "1.11.0"
+tempfile = "3.22.0"
+buckyos-kit = { git = "https://github.com/buckyos/buckyos-base.git", branch = "main", package = "buckyos-kit" }
+kRPC = { git = "https://github.com/buckyos/buckyos-base.git", branch = "main", package = "kRPC" }
+buckyos-http-server = { git = "https://github.com/buckyos/buckyos-base.git", branch = "main", package = "buckyos-http-server" }
+name-client = { git = "https://github.com/buckyos/buckyos-base.git", branch = "main", package = "name-client" }
+name-lib = { git = "https://github.com/buckyos/buckyos-base.git", branch = "main", package = "name-lib" }
+ndn-lib = { git = "https://github.com/buckyos/cyfs-ndn.git", branch = "main", package = "ndn-lib" }
+
+[profile.test]
+debug = 0
+split-debuginfo = "off"
